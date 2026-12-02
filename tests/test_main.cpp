@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 
+using namespace std;
 using namespace memsim;
 
 void testFirstFit() {
@@ -50,9 +51,10 @@ void testFailedAllocation() {
     // Size <= 0
     AllocationResult zeroSize = allocator.allocate(2, 0, AllocationStrategy::BestFit);
     assert(!zeroSize.success);
-
+    assert(!allocator.hasProcess(2));
     AllocationResult negativeSize = allocator.allocate(3, -20, AllocationStrategy::WorstFit);
     assert(!negativeSize.success);
+    assert(!allocator.hasProcess(3));
 }
 
 void testDeallocateAndReallocate() {
@@ -78,8 +80,8 @@ void testDeallocateAndReallocate() {
 }
 
 void testMetricsCompareAll() {
-    std::vector<int> partitions = {100, 500, 200, 300, 600};
-    std::vector<ProcessRequest> requests = {
+    vector<int> partitions = {100, 500, 200, 300, 600};
+    vector<ProcessRequest> requests = {
         {1, 212},
         {2, 417},
         {3, 112},
@@ -104,6 +106,6 @@ int main() {
     testDeallocateAndReallocate();
     testMetricsCompareAll();
 
-    std::cout << "All unit tests passed successfully!\n";
+    cout << "All unit tests passed successfully!\n";
     return 0;
 }
