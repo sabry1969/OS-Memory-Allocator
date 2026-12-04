@@ -3,6 +3,8 @@
 
 #include <string>
 
+using namespace std;
+
 namespace memsim {
 
 enum class AllocationStrategy {
@@ -11,7 +13,7 @@ enum class AllocationStrategy {
     WorstFit = 3
 };
 
-inline std::string strategyToString(AllocationStrategy strategy) {
+inline string strategyToString(AllocationStrategy strategy) {
     switch (strategy) {
         case AllocationStrategy::FirstFit: return "First-Fit";
         case AllocationStrategy::BestFit:  return "Best-Fit";
@@ -48,7 +50,7 @@ struct ProcessRequest {
 struct AllocationResult {
     bool success = false;
     int blockId = -1;
-    std::string message;
+    string message;
 };
 
 } // namespace memsim
